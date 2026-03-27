@@ -1,0 +1,242 @@
+:root {
+    --bg-dark: #121e14;
+    /* Deep forest green */
+    --text-main: #fcfcfc;
+    /* White */
+    --accent-color: #6edb3b;
+    /* Striking light green */
+    --line-color: rgba(110, 219, 59, 0.25);
+    /* Faint green for transparent borders */
+}
+
+body {
+    margin: 0;
+    padding: 1.5rem 0;
+    background-color: #0c120d;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.menu-poster {
+    width: 2300px;
+    min-height: 90vh;
+    background-color: var(--bg-dark);
+    position: relative;
+    padding: 100px 100px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background texture overlay simulating the grunge in the image */
+.menu-poster::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90%;
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Decorative Corners - Using Huge Emojis to mimic the floral pngs */
+.corner-decor {
+    position: absolute;
+    font-size: 15rem;
+    z-index: 2;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.5));
+}
+
+.top-left {
+    top: -80px;
+    left: -50px;
+    transform: rotate(135deg);
+}
+
+.top-right {
+    top: -80px;
+    right: -50px;
+    transform: rotate(225deg);
+}
+
+.bottom-left {
+    bottom: -60px;
+    left: -40px;
+    font-size: 12rem;
+    transform: rotate(30deg);
+}
+
+.bottom-right {
+    bottom: -60px;
+    right: -40px;
+    font-size: 12rem;
+    transform: rotate(-30deg);
+}
+
+/* Header */
+.menu-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 5;
+}
+
+.brand-cursive {
+    font-family: 'Great Vibes', cursive;
+    font-size: 7.5rem;
+    color: var(--accent-color);
+    margin: 0;
+    line-height: 0.8;
+    font-weight: 400;
+}
+
+.main-title {
+    font-size: 7.5rem;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Grid Layout */
+.menu-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    /* So divider can stretch */
+    gap: 40px;
+    position: relative;
+    z-index: 5;
+    flex-grow: 1;
+}
+
+.menu-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.vertical-divider {
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--accent-color), transparent);
+    opacity: 0.6;
+}
+
+/* Categories */
+.menu-category {
+    margin-bottom: 2rem;
+}
+
+.spacer {
+    height: 40px;
+}
+
+.category-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: var(--accent-color);
+    margin: 0 0 1.5rem 0;
+    font-weight: 400;
+    text-align: left;
+}
+
+/* Items */
+.item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.item-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+    font-size: 2rem;
+    padding: 10px 0;
+}
+
+.en {
+    font-weight: 600;
+    white-space: normal;
+    max-width: 65%;
+    line-height: 1.4;
+}
+
+.connector {
+    flex-grow: 1;
+    border-bottom: 1px dotted rgba(110, 219, 59, 0.12);
+    margin: 0 12px;
+    position: relative;
+    top: -8px;
+}
+
+.te {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* Footer */
+.menu-footer {
+    text-align: center;
+    position: relative;
+    z-index: 5;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.menu-footer p {
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.menu-footer h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 2.4rem;
+    color: var(--accent-color);
+    margin: 8px 0;
+    letter-spacing: 2px;
+    line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .menu-grid {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .vertical-divider {
+        display: none;
+    }
+
+    .spacer {
+        height: 0px;
+    }
+
+    .menu-poster {
+        width: 100%;
+        min-height: auto;
+        padding: 60px 30px;
+    }
+}
