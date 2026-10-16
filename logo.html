@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSU Kitchen - Lemon Pickle Label</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --header-green: #1b5e20;
+            --accent-yellow: #fbc02d;
+            --label-bg: #fffdf5;
+            --text-dark: #212121;
+            --text-muted: #555;
+            --border-color: #ddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Label Container */
+        .sticker-container {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--label-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            background-color: var(--header-green);
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--accent-yellow);
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tagline {
+            font-size: 0.7rem;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            opacity: 0.9;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header-right img {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+            object-fit: cover;
+        }
+
+        /* Main Content Body */
+        .label-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--header-green);
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: capitalize;
+        }
+
+        .product-subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background-color: #ffe082;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .logo-display {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logo-display img {
+            max-width: 150px;
+            height: auto;
+            border-radius: 12px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+        }
+
+        /* Information Grid */
+        .info-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: left;
+            margin-top: 15px;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 15px;
+        }
+
+        .info-block {
+            font-size: 0.8rem;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .info-value {
+            color: var(--text-muted);
+        }
+
+        /* Ingredients */
+        .ingredients-box {
+            margin-top: 15px;
+            text-align: left;
+            padding: 12px;
+            background-color: rgba(0,0,0,0.03);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .ingredients-box strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--header-green);
+            text-transform: uppercase;
+        }
+
+        /* Footer/Contact Details */
+        .label-footer {
+            background-color: var(--accent-yellow);
+            padding: 12px 15px;
+            font-size: 0.7rem;
+            color: #432e14;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .footer-left {
+            text-align: left;
+        }
+
+        .footer-right {
+            text-align: right;
+            border-left: 1px solid rgba(0,0,0,0.1);
+            padding-left: 10px;
+        }
+
+        .contact-item {
+            margin-bottom: 2px;
+        }
+
+        .contact-item strong {
+            font-weight: 700;
+        }
+
+        .fssai-mark {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            color: var(--header-green);
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 8px;
+        }
+
+        .storage-instruction {
+            width: 100%;
+            text-align: center;
+            padding: 5px;
+            font-weight: 800;
+            font-size: 0.65rem;
+            background-color: #333;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Layout modifications */
+        .details-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 10px;
+        }
+
+        .weight-mrp {
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .qr-placeholder {
+            width: 50px;
+            height: 50px;
+            background: #eee;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.4rem;
+            color: #999;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="sticker-container">
+        <!-- Header -->
+        <div class="header-bar">
+            <div class="header-left">
+                <span class="tagline">Traditional Home Recipe</span>
+                <span class="brand-name">INSU KITCHEN</span>
+            </div>
+            <div class="header-right">
+                <!-- User's provided image used as reference, but logo for brand -->
+                <img src="C:/Users/princ/.gemini/antigravity/brain/9383328e-82f4-48a8-89ce-90e8b80e19f1/insu_kitchen_lemon_pickle_logo_1774880843291.png" alt="Logo">
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="label-content">
+            <h1 class="product-title">Lemon Pickle</h1>
+            <div class="product-subtitle">Authentic Village Taste</div>
+
+            <div class="logo-display">
+                <img src="C:/Users/princ/.gemini/antigravity/brain/9383328e-82f4-48a8-89ce-90e8b80e19f1/insu_kitchen_lemon_pickle_logo_1774880843291.png" alt="Lemon Pickle Illustration">
+            </div>
+
+            <div class="ingredients-box">
+                <strong>Ingredients:</strong>
+                Fresh Lemon Pieces, Red Chili Powder, Iodized Salt, Turmeric Powder, Mustard Seeds, Fenugreek Seeds, Gingelly Oil, Asafoetida (Hing), Acidity Regulator (E260).
+            </div>
+
+            <div class="details-group">
+                <div class="weight-mrp">
+                    <div>NET WEIGHT : 500g</div>
+                    <div>MRP ₹ : 150/-</div>
+                    <div>MDATE : MAR 2026</div>
+                </div>
+                <!-- <div class="qr-placeholder">GENUINE PRODUCT</div> -->
+            </div>
+        </div>
+
+        <!-- Yellow Footer -->
+        <div class="label-footer">
+            <div class="footer-left">
+                <div class="contact-item"><strong>Address:</strong><br>Deep Nagar, Jalandhar</div>
+            </div>
+            <div class="footer-right">
+                <div class="contact-item"><strong>Customer Care:</strong><br>+91 6302178500</div>
+                <div class="contact-item"><strong>Email:</strong><br>insukitchen@gmail.com</div>
+            </div>
+        </div>
+
+        <!-- Bottom storage instruction -->
+        <div class="fssai-mark" style="padding: 10px 15px; background: #fffdf5;">
+            <span>FSSAI LIC NO: 21323169000393</span>
+        </div>
+        <div class="storage-instruction">
+            Keep in a cool and dry place • Use clean & dry spoon only
+        </div>
+    </div>
+
+</body>
+</html>
